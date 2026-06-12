@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Auriel Ridho | Anti-Gravity Cybersecurity Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyber-cyan: #00f2fe;
+            --cyber-purple: #b721ff;
+            --cyber-blue: #4facfe;
+            --cyber-pink: #ff6b6b;
+            --cyber-green: #00ff88;
+            --dark-bg: #0a0c15;
+            --card-bg: rgba(12, 16, 28, 0.92);
+            --border-glow: rgba(0, 242, 254, 0.35);
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: #eef2ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Grid & Particles */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        canvas#particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 80px 0;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            border-radius: 60px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--cyber-cyan);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            border-color: var(--cyber-cyan);
+        }
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff, var(--cyber-cyan), var(--cyber-purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .typing-text {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 1.8rem;
+        }
+        .typing-text span {
+            color: var(--cyber-cyan);
+        }
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--cyber-cyan);
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Profile Photo Upload with Anti-Gravity */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--cyber-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            border: 3px solid rgba(0, 242, 254, 0.6);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .profile-photo:hover {
+            transform: scale(1.08) translateY(-12px) rotate(3deg);
+            box-shadow: 0 25px 45px -10px rgba(0, 242, 254, 0.7), 0 0 0 4px rgba(0, 242, 254, 0.4);
+            border-color: var(--cyber-purple);
+        }
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-photo .default-icon {
+            font-size: 5rem;
+            color: white;
+        }
+        .photo-hint {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .photo-hint:hover {
+            color: var(--cyber-cyan);
+        }
+        input#photoUpload {
+            display: none;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .contact-btn {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid var(--border-glow);
+            color: #e2e8f0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+        .contact-btn i { color: var(--cyber-cyan); transition: 0.3s; }
+        .contact-btn:hover {
+            background: var(--cyber-cyan);
+            border-color: var(--cyber-cyan);
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 20px 30px -12px rgba(0, 242, 254, 0.5);
+            color: #0a0c15;
+        }
+        .contact-btn:hover i { color: #0a0c15; transform: rotate(360deg); }
+        .location {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--cyber-cyan);
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-12px); }
+        }
+
+        /* Section & Cards - ANTI GRAVITY HOVER SUPER */
+        section {
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--cyber-cyan);
+            padding-left: 20px;
+            transition: 0.3s;
+        }
+        .section-title i { color: var(--cyber-cyan); transition: 0.3s; }
+        .section-title:hover i {
+            transform: rotate(15deg) scale(1.2);
+            text-shadow: 0 0 15px var(--cyber-cyan);
+        }
+
+        /* ANTI-GRAVITY CARD HOVER - MAIN MAGIC */
+        .card, .summary-text, .exp-item, .skill-card, .project-card, .cert-item, .achievement-item {
+            transition: all 0.45s cubic-bezier(0.2, 0.95, 0.4, 1.1);
+        }
+        
+        .card:hover, .summary-text:hover, .exp-item:hover, .skill-card:hover, 
+        .project-card:hover, .cert-item:hover, .achievement-item:hover {
+            transform: translateY(-12px) scale(1.02) rotateX(3deg) rotateY(2deg);
+            box-shadow: 0 30px 45px -20px rgba(0, 242, 254, 0.5), 0 0 0 2px rgba(0, 242, 254, 0.4);
+            border-color: var(--cyber-cyan);
+        }
+
+        .summary-text {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(183, 33, 255, 0.05));
+            padding: 1.8rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--cyber-cyan);
+        }
+
+        .exp-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+        .exp-title { font-size: 1.3rem; font-weight: 700; color: var(--cyber-cyan); }
+        .exp-date { font-size: 0.75rem; color: var(--text-dim); font-family: 'Fira Code', monospace; }
+        .exp-desc { list-style: none; margin-top: 0.8rem; }
+        .exp-desc li { padding-left: 1.4rem; position: relative; margin-bottom: 0.5rem; font-size: 0.9rem; transition: 0.2s; }
+        .exp-desc li::before { content: "▹"; position: absolute; left: 0; color: var(--cyber-cyan); }
+        .exp-item:hover .exp-desc li {
+            transform: translateX(5px);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.2rem;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 1.2rem;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-tag {
+            background: rgba(0, 242, 254, 0.12);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+        .skill-tag:hover {
+            background: var(--cyber-cyan);
+            color: #0a0c15;
+            transform: translateY(-3px) scale(1.08) rotate(-2deg);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Projects Grid - SUPER ANTI GRAVITY */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 1.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.1), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        .project-card:hover::before {
+            left: 100%;
+        }
+        .project-icon { font-size: 2.2rem; color: var(--cyber-cyan); margin-bottom: 0.8rem; transition: 0.3s; }
+        .project-card:hover .project-icon {
+            transform: scale(1.2) rotate(10deg);
+            text-shadow: 0 0 20px var(--cyber-cyan);
+        }
+        .project-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; transition: 0.2s; }
+        .project-card:hover h3 {
+            color: var(--cyber-cyan);
+            letter-spacing: 0.5px;
+        }
+
+        /* Cert & Achievement */
+        .cert-grid, .achievement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .cert-item, .achievement-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cert-item i, .achievement-item i { transition: 0.3s; }
+        .cert-item:hover i, .achievement-item:hover i {
+            transform: scale(1.3) rotate(360deg);
+            color: var(--cyber-cyan);
+        }
+
+        /* Footer */
+        footer {
+            background: #05070f;
+            border-top: 1px solid var(--cyber-cyan);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            text-decoration: none;
+            color: #e2e8f0;
+        }
+        .social-icon:hover {
+            background: var(--cyber-cyan);
+            color: #0a0c15;
+            transform: translateY(-10px) rotate(360deg) scale(1.2);
+            box-shadow: 0 15px 25px -10px rgba(0, 242, 254, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="cyber-grid"></div>
+<canvas id="particleCanvas"></canvas>
+
+<header>
+    <div class="container">
+        <div class="profile-section">
+            <label for="photoUpload" class="profile-photo" id="profilePhotoLabel">
+                <div class="default-icon" id="defaultIcon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <img id="profileImg" style="display: none;" alt="Profile">
+            </label>
+            <input type="file" id="photoUpload" accept="image/*">
+            <div class="photo-hint"><i class="fas fa-camera"></i> Klik foto untuk upload gambar profil</div>
+        </div>
+        <div class="badge">
+            <i class="fas fa-shield-haltered"></i> Security Engineer
+        </div>
+        <h1>Auriel Ridho<br>Ilahi Affiat Putra</h1>
+        <div class="typing-text">
+            <span id="typedRole"></span><span class="cursor"></span>
+        </div>
+        <div class="contact-row">
+            <a href="tel:+6281336063360" class="contact-btn"><i class="fas fa-phone-alt"></i> +62 813-3606-3360</a>
+            <a href="mailto:aurielridho37@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i> aurielridho37@gmail.com</a>
+            <a href="#" class="contact-btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#" class="contact-btn"><i class="fas fa-globe"></i> Portfolio</a>
+        </div>
+        <div class="location">
+            <i class="fas fa-map-marker-alt"></i> Jl. Rawa Belong Raya, Jakarta Barat
+        </div>
+    </div>
+    <div class="scroll-down">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Summary -->
+    <section id="summary">
+        <div class="section-title"><i class="fas fa-user-secret"></i><h2>Ringkasan Profesional</h2></div>
+        <div class="summary-text">
+            <p><strong>Cybersecurity Engineer</strong> dengan spesialisasi <strong>Endpoint Security, Infrastructure Hardening, & Automation</strong>. Berpengalaman mengelola 5.000+ server enterprise, XDR operations, patch management, dan integrasi AI-SIEM. Mahir dalam <strong>High Availability PostgreSQL, ELK Stack, Ansible, Docker, FortiClient EMS, KACE SMA, serta vulnerability assessment</strong> menggunakan Nmap, Nuclei, Hydra, dan Brute Force scripting. Berkomitmen membangun pertahanan siber zero-trust yang tangguh.</p>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="section-title"><i class="fas fa-briefcase"></i><h2>Pengalaman Kerja</h2></div>
+        <div class="exp-item"><div class="exp-title">Endpoint Security Engineer</div><div class="exp-date">PT. Metrocom Global Solusi | Telkomsel • Agustus 2025 – Sekarang</div><ul class="exp-desc"><li>Kelola keamanan 5.000+ server dengan Trend Micro XDR (Anti-Malware, FIM, IPS)</li><li>Buat Telegram Bot + AWS Lambda untuk automasi tracking insiden & inventaris 24/7</li><li>Integrasikan AI (Gemini) dengan SIEM untuk meningkatkan akurasi deteksi ancaman 28%</li></ul></div>
+        <div class="exp-item"><div class="exp-title">Security Engineer</div><div class="exp-date">PT. Alpha Citra Siber Indonesia | CTBC Bank • Sept 2024 – Juli 2025</div><ul class="exp-desc"><li>Implementasi FortiClient EMS, DLP, dan patch management untuk ribuan endpoint</li><li>Optimasi KACE SMA untuk distribusi aplikasi dan skrip keamanan terpusat</li><li>Lakukan vulnerability assessment rutin dengan prioritas risiko</li></ul></div>
+        <div class="exp-item"><div class="exp-title">Security Engineer (Magang)</div><div class="exp-date">PT. Telkom Indonesia • Maret 2023 – Februari 2024</div><ul class="exp-desc"><li>Deploy Elastic Stack SIEM untuk monitoring real-time & deteksi anomali</li><li>Buat Ansible playbooks untuk otomatisasi konfigurasi server & deployment agent</li><li>Kelola High Availability PostgreSQL dengan replikasi dan disaster recovery</li></ul></div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+        <div class="section-title"><i class="fas fa-microchip"></i><h2>Keahlian Teknis</h2></div>
+        <div class="skills-grid">
+            <div class="skill-card"><h3><i class="fas fa-shield-alt"></i> Security</h3><div class="skill-tags"><span class="skill-tag">Trend Micro XDR</span><span class="skill-tag">FortiClient EMS</span><span class="skill-tag">KACE SMA</span><span class="skill-tag">DLP/IPS</span></div></div>
+            <div class="skill-card"><h3><i class="fas fa-code"></i> Automation</h3><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Bash</span><span class="skill-tag">Ansible</span><span class="skill-tag">BAT Scripting</span></div></div>
+            <div class="skill-card"><h3><i class="fas fa-database"></i> Database & HA</h3><div class="skill-tags"><span class="skill-tag">PostgreSQL HA</span><span class="skill-tag">DBeaver</span><span class="skill-tag">CloudBeaver</span></div></div>
+            <div class="skill-card"><h3><i class="fas fa-chart-line"></i> SIEM & Monitoring</h3><div class="skill-tags"><span class="skill-tag">Elastic Stack</span><span class="skill-tag">Kibana</span><span class="skill-tag">Logstash</span></div></div>
+            <div class="skill-card"><h3><i class="fas fa-cloud"></i> Cloud & Infra</h3><div class="skill-tags"><span class="skill-tag">AWS EC2</span><span class="skill-tag">Docker</span><span class="skill-tag">Linux</span></div></div>
+            <div class="skill-card"><h3><i class="fas fa-bug"></i> Pentest Tools</h3><div class="skill-tags"><span class="skill-tag">Nmap</span><span class="skill-tag">Hydra</span><span class="skill-tag">Nuclei</span><span class="skill-tag">Burp Suite</span><span class="skill-tag">Wireshark</span><span class="skill-tag">Postman</span></div></div>
+        </div>
+    </section>
+
+    <!-- Projects (dari PDF lengkap) -->
+    <section id="projects">
+        <div class="section-title"><i class="fas fa-project-diagram"></i><h2>Proyek Unggulan</h2></div>
+        <div class="projects-grid">
+            <div class="project-card"><div class="project-icon"><i class="fas fa-database"></i></div><h3>High Availability PostgreSQL</h3><p>Master-replica PostgreSQL untuk failover otomatis & ketersediaan data tinggi.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-chart-pie"></i></div><h3>ELK Stack SIEM + Alerting</h3><p>Implementasi Elasticsearch, Logstash, Kibana, threshold alert untuk Invalid user credentials.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-robot"></i></div><h3>Ansible Automation</h3><p>Inventory & playbook untuk instalasi agent dan konfigurasi server otomatis.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-tools"></i></div><h3>CloudBeaver Integration</h3><p>Universal database management untuk berbagai jenis database.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-shield-virus"></i></div><h3>Security Scanning</h3><p>Vulnerability assessment dengan Nmap, Nuclei, Wireshark, Brute Force Python.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-key"></i></div><h3>API PostgreSQL + Token</h3><p>Mengamankan API dengan token-based authentication.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fab fa-docker"></i></div><h3>Docker Image</h3><p>Membuat & publish docker image ke DockerHub.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-chart-simple"></i></div><h3>Kibana Dashboard</h3><p>Desain dashboard monitoring log & security alert.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-bolt"></i></div><h3>Hydra Brute Force</h3><p>Multi-protocol brute force untuk pengujian kekuatan kredensial.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-building"></i></div><h3>FortiClient EMS</h3><p>Manajemen endpoint terpusat & vulnerability scanning.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-desktop"></i></div><h3>KACE SMA</h3><p>Systems Management Appliance untuk patch & script automation.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-file-alt"></i></div><h3>BAT Scripting</h3><p>Silent uninstall & search uninstallstring automation untuk Windows.</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fab fa-telegram"></i></div><h3>Telegram Bot Automation</h3><p>Bot untuk inventory XDR, cashflow, split bill OCR, dan template chat production.</p></div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <div class="section-title"><i class="fas fa-certificate"></i><h2>Sertifikasi</h2></div>
+        <div class="cert-grid">
+            <div class="cert-item"><i class="fas fa-shield-alt"></i> C3SA – Certified Cyber Security Analyst</div>
+            <div class="cert-item"><i class="fas fa-shield-alt"></i> Blue Team Fundamentals (BTF)</div>
+            <div class="cert-item"><i class="fas fa-skull-crossbones"></i> CRTOM – Red Team Ops Management</div>
+            <div class="cert-item"><i class="fas fa-chalkboard-user"></i> CCEP – Cybersecurity Educator</div>
+            <div class="cert-item"><i class="fas fa-cloud-upload-alt"></i> ZCCT – Zstack Cloud Computing</div>
+            <div class="cert-item"><i class="fab fa-scrum"></i> Scrum Training</div>
+        </div>
+    </section>
+
+    <!-- Key Achievements -->
+    <section id="achievements">
+        <div class="section-title"><i class="fas fa-trophy"></i><h2>Pencapaian Utama</h2></div>
+        <div class="achievement-list">
+            <div class="achievement-item"><i class="fas fa-check-circle"></i> Kelola keamanan 5.000+ server enterprise tanpa pelanggaran kepatuhan kritis</div>
+            <div class="achievement-item"><i class="fas fa-check-circle"></i> Otomatisasi dokumentasi & approval workflow, kurangi waktu proses 40%</div>
+            <div class="achievement-item"><i class="fas fa-check-circle"></i> Integrasi AI + SIEM tingkatkan akurasi deteksi ancaman 28%</div>
+            <div class="achievement-item"><i class="fas fa-check-circle"></i> Implementasi patch management strategis perkecil window kerentanan 50%</div>
+            <div class="achievement-item"><i class="fas fa-check-circle"></i> Telegram Bot automation untuk operational reporting 24/7 & inventory XDR</div>
+        </div>
+    </section>
+
+    <!-- Volunteer -->
+    <section id="volunteer">
+        <div class="section-title"><i class="fas fa-handshake"></i><h2>Kegiatan Sukarela & Komunitas</h2></div>
+        <div class="projects-grid">
+            <div class="project-card"><div class="project-icon"><i class="fas fa-chalkboard"></i></div><h3>Teach for Indonesia</h3><p>Kampanye anti-korupsi, anti-perundungan, program lingkungan (2020-2024)</p></div>
+            <div class="project-card"><div class="project-icon"><i class="fas fa-users"></i></div><h3>Digistar Club Telkom</h3><p>Telkom Cyber Fest, Bootcamp LLM, pelatihan Endpoint Security & Management</p></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p>© 2026 Auriel Ridho Ilahi Affiat Putra | Cybersecurity Engineer | Endpoint Security Specialist</p>
+    <p style="font-size: 0.7rem; margin-top: 0.3rem;">#ZeroTrust #XDR #ELK #Ansible #PostgreSQL_HA #FortiEMS #KACE #AntiGravityHover</p>
+</footer>
+
+<script>
+    // Typing Effect
+    const roles = ["Cybersecurity Engineer", "Endpoint Security Expert", "ELK Stack Enthusiast", "PostgreSQL HA Specialist", "Automation & Bot Developer"];
+    let idx = 0, ch = 0, del = false;
+    const typedSpan = document.getElementById("typedRole");
+    function typeRole() {
+        if (!typedSpan) return;
+        let current = roles[idx];
+        if (del) {
+            typedSpan.innerText = current.substring(0, ch - 1);
+            ch--;
+            if (ch === 0) {
+                del = false;
+                idx = (idx + 1) % roles.length;
+                setTimeout(typeRole, 700);
+                return;
+            }
+        } else {
+            typedSpan.innerText = current.substring(0, ch + 1);
+            ch++;
+            if (ch === current.length) {
+                del = true;
+                setTimeout(typeRole, 2000);
+                return;
+            }
+        }
+        setTimeout(typeRole, del ? 45 : 90);
+    }
+    typeRole();
+
+    // Scroll Reveal
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    sections.forEach(s => observer.observe(s));
+
+    // Particle System
+    const canvas = document.getElementById("particleCanvas");
+    let ctx = canvas.getContext("2d");
+    let w = window.innerWidth, h = window.innerHeight;
+    let particles = [];
+    function resizeCanvas() { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h; }
+    class Particle {
+        constructor() { this.x = Math.random() * w; this.y = Math.random() * h; this.r = Math.random() * 2.5 + 1; this.dx = (Math.random() - 0.5) * 0.4; this.dy = (Math.random() - 0.5) * 0.3; this.color = `rgba(0, ${180 + Math.random() * 75}, 255, ${Math.random() * 0.4 + 0.2})`; }
+        update() { this.x += this.dx; this.y += this.dy; if (this.x < -20) this.x = w + 20; if (this.x > w + 20) this.x = -20; if (this.y < -20) this.y = h + 20; if (this.y > h + 20) this.y = -20; }
+        draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fillStyle = this.color; ctx.fill(); }
+    }
+    function initParticles(count = 120) { particles = []; for (let i = 0; i < count; i++) particles.push(new Particle()); }
+    function animateParticles() { if (!ctx) return; ctx.clearRect(0, 0, w, h); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(120); });
+    resizeCanvas(); initParticles(120); animateParticles();
+
+    // Mouse trail cyber
+    const trail = document.createElement('div');
+    trail.style.cssText = 'position:fixed; width:8px; height:8px; background:#00f2fe; border-radius:50%; pointer-events:none; z-index:9999; filter:blur(3px); transition:0.05s linear;';
+    document.body.appendChild(trail);
+    document.addEventListener('mousemove', (e) => { trail.style.left = e.clientX - 4 + 'px'; trail.style.top = e.clientY - 4 + 'px'; trail.style.opacity = '0.7'; setTimeout(() => trail.style.opacity = '0.2', 100); });
+
+    // Upload Photo Feature
+    const photoInput = document.getElementById('photoUpload');
+    const profileImg = document.getElementById('profileImg');
+    const defaultIcon = document.getElementById('defaultIcon');
+
+    photoInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                profileImg.src = event.target.result;
+                profileImg.style.display = 'block';
+                defaultIcon.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+</body>
+</html>
